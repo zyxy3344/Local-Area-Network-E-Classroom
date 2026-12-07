@@ -68,7 +68,17 @@ set LANCLASS_TEACHER=127.0.0.1
 
 ### 教师端
 
-教师端**不打包**，直接在教师机上用仓库代码运行。
+两种方式任选：**用 Release 里的安装包**（教师机不用装 Node），或**直接跑仓库代码**（方便改）。
+
+#### 方式 A：安装包 / 绿色版
+
+1. 从 [Releases](https://github.com/zyxy3344/Local-Area-Network-E-Classroom/releases)
+   下载 `LanClass-Teacher-<版本>-x64.exe`（安装版）或同名 `.zip`（绿色版）。
+2. 安装版双击安装即可；绿色版解压后运行目录里的 `局域网电子教室-教师端.exe`。
+   绿色版**不要移动目录**，否则快捷方式会失效（配置不受影响）。
+3. 不需要 Node.js；配置与日志位置同方式 B 的第 5 条。
+
+#### 方式 B：仓库代码
 
 1. 教师机安装 [Node.js](https://nodejs.org/) 20.19 或更新版本（含 npm）。
 2. 把整个项目目录拷到教师机（如 `D:\局域网电子教室`）。
@@ -91,8 +101,8 @@ set LANCLASS_TEACHER=127.0.0.1
    - 配置：`%APPDATA%\LanClassTeacher\`（旧版本放在工作目录 `.lanclass\` 下的配置会首次启动时自动搬过来）
    - 日志：`%APPDATA%\LanClassTeacher\logs`（页脚「日志目录」可直接打开）
 
-> 教师端仍可用 `npm run dist --workspace=@lanclass/teacher` 产出安装包/绿色版
-> 应急使用，但不是推荐的交付方式——老师的机器上一般没装 Node，临时装一次比维护安装包更省事。
+> 自己出包：`npm run dist --workspace=@lanclass/teacher`，
+> 产物在 `packages/teacher/release/`（NSIS 安装包 + 绿色版 zip）。
 
 #### 首次运行：放行防火墙
 

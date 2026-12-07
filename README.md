@@ -18,7 +18,7 @@
 
 学生端绿色包（zip，解压即用）与各版本更新说明见
 [Releases](https://github.com/zyxy3344/Local-Area-Network-E-Classroom/releases)。
-教师端不提供打包产物，`git pull` 后 `npm start` 即可。
+教师端也提供安装包与绿色版；想改代码或调试时，`git pull` 后 `npm start` 更直接。
 
 ## 组成
 

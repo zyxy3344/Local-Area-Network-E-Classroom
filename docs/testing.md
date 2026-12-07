@@ -326,7 +326,8 @@ $env:LANCLASS_TEACHER='127.0.0.1'; npm run dev --workspace=@lanclass/student
 
 ### 两台机器
 
-1. 教师机：在项目目录执行 `npm install`（首次）→ `npm start`。教师端不打包。
+1. 教师机：用 Release 里的教师端安装包（或绿色版）启动；改代码时也可以在项目目录
+   执行 `npm install`（首次）→ `npm start`。
 2. 学生机：`npm run dist --workspace=@lanclass/student`，把 zip 拷过去解压运行。
 3. 放行防火墙端口 7001、7002（TCP）、7003（UDP）——**UDP 7003 被拦时自动发现会失效**，
    此时在学生端面板手填教师机 IP 仍可连通。
