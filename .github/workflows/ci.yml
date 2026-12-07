@@ -67,6 +67,10 @@ jobs:
         run: npm run build
 
       - name: 冒烟测试（真实启动教师端与学生端，验证图像通路）
+        # runner 的桌面整段静止，采集管线拿不到新帧，帧率采样会为空；
+        # 这个变量只放开「帧率统计」这一项，其余 9 条通路照常判定。
+        env:
+          LANCLASS_SMOKE_STATIC_SCREEN: '1'
         run: npm run smoke
 
       # 冒烟失败时把日志带走：CI 控制台里的中文经常是乱码，日志文件才是排障依据
