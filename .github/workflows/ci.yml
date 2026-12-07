@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+# 同一分支只跑最新的：连续推两次时，旧的那次没必要继续烧时间
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 类型检查 / Lint / 构建 / 冒烟
+    # 本项目是 Windows-only（键鼠注入依赖 user32.dll、PowerShell、NSIS 打包），
+    # 只能在 Windows runner 上跑；冒烟测试还要真的起两个带窗口的 Electron 进程。
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    env:
+      # .npmrc 指向的是国内镜像；CI 在境外，直接走官方源，避免拉包超时。
+      # 这两条同时作用于 electron 的 install.js（下载 ~110 MB 运行时）。
+      ELECTRON_MIRROR: https://github.com/electron/electron/releases/download/
+      ELECTRON_BUILDER_BINARIES_MIRROR: https://github.com/electron-userland/electron-builder-binaries/releases/download/
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Electron 运行时单独缓存：它不进 npm 缓存，每次重新下载 110 MB 很浪费时间
+      - name: 缓存 Electron 运行时
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\electron\Cache
+          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            electron-${{ runner.os }}-
+
+      - name: 打印版本
+        run: |
+          node --version
+          npm --version
+
+      # 锁文件里的 resolved 指向 npmmirror，这里用 replace-registry-host 强制换回官方源
+      - name: 安装依赖
+        run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: 构建
+        run: npm run build
+
+      - name: 冒烟测试（真实启动教师端与学生端，验证图像通路）
+        run: npm run smoke
+
+      # 冒烟失败时把日志带走：CI 控制台里的中文经常是乱码，日志文件才是排障依据
+      - name: 失败时上传冒烟日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-logs
+          path: ${{ runner.temp }}\lanclass-smoke-*\logs
+          if-no-files-found: ignore
+          retention-days: 7

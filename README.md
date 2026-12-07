@@ -1,5 +1,7 @@
 # 局域网电子教室
 
+[![CI](https://github.com/zyxy3344/Local-Area-Network-E-Classroom/actions/workflows/ci.yml/badge.svg)](https://github.com/zyxy3344/Local-Area-Network-E-Classroom/actions/workflows/ci.yml)
+
 教师端主控台 + 学生端 Agent，用于同一局域网内完成屏幕广播、远程控制、监考与终端管理。
 
 ## 组成
@@ -56,6 +58,23 @@ npm start --workspace=@lanclass/teacher   # = electron-vite build && electron .
 ```
 
 > 运行前先关掉已开着的教师端/学生端，7001~7003 是独占端口。
+
+## 持续集成与发布
+
+- 推送到 `main`、提交 PR 或打 `v*` 标签，都会在 GitHub Actions 上跑一遍
+  **类型检查 → Lint → 构建 → 冒烟测试**（`.github/workflows/ci.yml`）。
+- 冒烟测试会在这台 Windows runner 上真的启动教师端与学生端、跑完 9 条通路；
+  失败时在 Actions 页面的 Artifacts 里能下载 `smoke-logs`（日志文件是 UTF-8 BOM，
+  中文不会乱码）。
+- 仓库 `.npmrc` 锁定的是国内镜像，CI 里改用官方源（`--registry` + `--replace-registry-host`），
+  并在缓存里保留 Electron 运行时，避免每次重新下载 110 MB。
+- 发布新版本：`git tag v0.2.0 && git push origin v0.2.0`，然后在 GitHub
+  「Releases → Draft a new release」里：
+  - 点「Generate release notes」会按 `.github/release.yml` 的标签规则自动分组；
+  - 或直接复制 `.github/RELEASE_NOTES_TEMPLATE.md` 手写（模板已包含升级说明、
+    学生端是否要重装、验证清单与 SHA256 校验）。
+- 学生端 zip 目前不在 CI 里构建（打包要 NSIS 与 100+ MB 运行时，耗时且容易受
+  网络影响），仍按 `npm run dist` 在本机出包后手动上传。
 
 ## 端口
 

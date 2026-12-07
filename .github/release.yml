@@ -1,0 +1,36 @@
+# Release 说明自动分类配置（GitHub 在「Draft a new release」里点
+# 「Generate release notes」时按这个规则把 PR 归类）。
+#
+# 用法：给 PR 打上下面这些标签之一，生成的说明就会自动落到对应小节；
+# 想手写完整说明时，直接用 RELEASE_NOTES_TEMPLATE.md。
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+      - 跳过更新说明
+  categories:
+    - title: 新功能
+      labels:
+        - feature
+        - enhancement
+        - 新功能
+    - title: 体验改进
+      labels:
+        - improvement
+        - ui
+        - 改进
+    - title: 修复
+      labels:
+        - bug
+        - fix
+        - 修复
+    - title: 文档与构建
+      labels:
+        - docs
+        - ci
+        - build
+        - 文档
+    # 兜底：没打标签的改动统一放这里（必须放最后）
+    - title: 其他改动
+      labels:
+        - '*'
