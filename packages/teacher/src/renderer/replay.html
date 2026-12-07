@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws: wss: http: https:; font-src 'self' data:"
+    />
+    <title>录像回放</title>
+  </head>
+  <body class="replay-body">
+    <div id="root"></div>
+    <script type="module" src="/src/replayMain.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "@lanclass/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "教师端与学生端共用的协议定义、类型与帧编解码",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

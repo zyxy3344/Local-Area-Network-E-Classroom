@@ -1,0 +1,52 @@
+appId: com.lanclass.student
+productName: 局域网电子教室-学生端
+copyright: Copyright © 2026
+
+directories:
+  output: release
+  buildResources: build
+
+# 采用排除式写法：默认包含全部内容（含生产依赖 node_modules），
+# 只排除源码与配置文件。
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.editorconfig,.gitignore,.prettierrc,.prettierignore}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{pnpm-lock.yaml,package-lock.json,yarn.lock,pnpm-workspace.yaml}'
+  - '!{LICENSE,README.md}'
+  - '!electron-builder.yml'
+  - '!release'
+
+asar: true
+
+# koffi 通过 FFI 调用 user32.dll 实现键鼠注入。
+# 其 .node 是原生二进制，必须解包到 asar 之外，否则运行时 dlopen 失败。
+#
+# 踩坑记录：`**/node_modules/xxx/**` 这种写法实测匹配不到（匹配器的相对路径
+# 不是从 node_modules 起算的），打包照样成功但 resources/app.asar.unpacked 为空，
+# 装到学生机上运行后 koffi 加载失败、键鼠注入整体失效。
+# 去掉中间那层 node_modules 才生效。
+# 只解包平台包即可：koffi/index.js 留在 asar 里也能正常 require 到解包后的 .node。
+asarUnpack:
+  - '**/koffi-win32-x64/**'
+  - '**/*.node'
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 局域网电子教室-学生端

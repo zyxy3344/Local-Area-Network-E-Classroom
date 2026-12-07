@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+release/
+*.log
+.DS_Store
+Thumbs.db
+.vite/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+.lanclass/
+.lanclass-student/

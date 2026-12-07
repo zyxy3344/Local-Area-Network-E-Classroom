@@ -1,0 +1,41 @@
+appId: com.lanclass.teacher
+productName: 局域网电子教室-教师端
+copyright: Copyright © 2026
+
+directories:
+  output: release
+  buildResources: build
+
+# 采用排除式写法：默认包含全部内容（含生产依赖 node_modules），
+# 只排除源码与配置文件。electron-builder 会按 package.json 的
+# dependencies 自动收集 ws 等运行时依赖。
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.editorconfig,.gitignore,.prettierrc,.prettierignore}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{pnpm-lock.yaml,package-lock.json,yarn.lock,pnpm-workspace.yaml}'
+  - '!{LICENSE,README.md}'
+  - '!electron-builder.yml'
+  - '!release'
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 局域网电子教室-教师端
