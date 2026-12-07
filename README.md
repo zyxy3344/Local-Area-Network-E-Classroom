@@ -14,6 +14,12 @@
 | --- | --- |
 | ![舞台占位提示](docs/images/teacher-idle.png) | ![全班监看缩略图墙](docs/images/teacher-wall.png) |
 
+## 下载
+
+学生端绿色包（zip，解压即用）与各版本更新说明见
+[Releases](https://github.com/zyxy3344/Local-Area-Network-E-Classroom/releases)。
+教师端不提供打包产物，`git pull` 后 `npm start` 即可。
+
 ## 组成
 
 | 包 | 位置 | 说明 |
